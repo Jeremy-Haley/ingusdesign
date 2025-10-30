@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INGUS DESIGN | CAD Contractor & Laser Cutting Specialist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #0f2557 0%, #1e3c72 50%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-bottom: 2px solid #ffd700;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 4px;
+            color: #ffd700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f2557 0%, #1e3c72 50%, #2a5298 100%);
+            color: white;
+            padding: 120px 2rem 80px;
+            text-align: center;
+            margin-top: 60px;
+            border-bottom: 3px solid #ffd700;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ffd700;
+            color: #1e3c72;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Services Section */
+        .services {
+            background: #f8f9fa;
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+        }
+
+        .service-card h3 {
+            color: #1e3c72;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #ffd700;
+            padding-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* About Section */
+        .about h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #1e3c72;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #0f2557 0%, #1e3c72 50%, #2a5298 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #ffd700;
+        }
+
+        .stat-box h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Capabilities Section */
+        .capabilities {
+            background: #f8f9fa;
+        }
+
+        .capabilities h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+        }
+
+        .capabilities-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .capability-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #ffd700;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .capability-item h4 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .capability-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #0f2557 0%, #1e3c72 50%, #2a5298 100%);
+            color: white;
+            border-top: 3px solid #ffd700;
+        }
+
+        .contact h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .contact-info {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: #f8f9fa;
+        }
+
+        .pricing h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1e3c72;
+        }
+
+        .pricing-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 4px solid #ffd700;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+        }
+
+        .pricing-card.featured {
+            border-top: 4px solid #cd7f32;
+            position: relative;
+        }
+
+        .pricing-badge {
+            background: #ffd700;
+            color: #1e3c72;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .pricing-card h3 {
+            color: #1e3c72;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #1e3c72;
+            margin: 1rem 0;
+        }
+
+        .price span {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            color: #555;
+            border-bottom: 1px solid #eee;
+        }
+
+        .pricing-features li:before {
+            content: "✓ ";
+            color: #ffd700;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">INGUS DESIGN</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <svg width="200" height="200" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 1rem;">
+          <defs>
+            <linearGradient id="blueGradientLogo" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#0f2557;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#1e3c72;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#2a5298;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="goldGradientLogo" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#ffb700;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#ffd700;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#ffed4e;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="bronzeGradientLogo" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#cd7f32;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#b87333;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          
+          <circle cx="200" cy="200" r="180" fill="url(#blueGradientLogo)"/>
+          <circle cx="200" cy="200" r="170" fill="none" stroke="url(#goldGradientLogo)" stroke-width="3"/>
+          <circle cx="200" cy="200" r="163" fill="none" stroke="url(#bronzeGradientLogo)" stroke-width="1.5"/>
+          
+          <g opacity="0.15">
+            <circle cx="200" cy="200" r="155" fill="none" stroke="white" stroke-width="1" stroke-dasharray="5,5"/>
+            <circle cx="200" cy="200" r="145" fill="none" stroke="white" stroke-width="1" stroke-dasharray="3,3"/>
+          </g>
+          
+          <g id="inguz-rune" opacity="0.3">
+            <path d="M 200 120 L 240 160 L 200 200 L 160 160 Z" 
+                  fill="none" stroke="url(#goldGradientLogo)" stroke-width="6" stroke-linejoin="miter"/>
+            <path d="M 200 200 L 240 240 L 200 280 L 160 240 Z" 
+                  fill="none" stroke="url(#goldGradientLogo)" stroke-width="6" stroke-linejoin="miter"/>
+            <circle cx="200" cy="200" r="6" fill="url(#goldGradientLogo)"/>
+          </g>
+          
+          <g opacity="0.6">
+            <text x="110" y="135" font-family="serif" font-size="28" fill="#ffd700" text-anchor="middle" font-weight="bold">ᚠ</text>
+          </g>
+          <g opacity="0.6">
+            <text x="285" y="145" font-family="serif" font-size="28" fill="#ffd700" text-anchor="middle" font-weight="bold">ᚲ</text>
+          </g>
+          <g opacity="0.6">
+            <text x="95" y="260" font-family="serif" font-size="28" fill="#ffd700" text-anchor="middle" font-weight="bold">ᚦ</text>
+          </g>
+          <g opacity="0.6">
+            <text x="305" y="250" font-family="serif" font-size="28" fill="#ffd700" text-anchor="middle" font-weight="bold">ᛚ</text>
+          </g>
+          <g opacity="0.5">
+            <text x="75" y="195" font-family="serif" font-size="24" fill="#ffd700" text-anchor="middle" font-weight="bold">ᚱ</text>
+          </g>
+          <g opacity="0.5">
+            <text x="325" y="205" font-family="serif" font-size="24" fill="#ffd700" text-anchor="middle" font-weight="bold">ᛗ</text>
+          </g>
+          
+          <g opacity="0.15">
+            <line x1="200" y1="200" x2="140" y2="140" stroke="#ffd700" stroke-width="1"/>
+            <line x1="200" y1="200" x2="260" y2="140" stroke="#ffd700" stroke-width="1"/>
+            <line x1="200" y1="200" x2="140" y2="260" stroke="#ffd700" stroke-width="1"/>
+            <line x1="200" y1="200" x2="260" y2="260" stroke="#ffd700" stroke-width="1"/>
+          </g>
+          
+          <text x="200" y="175" font-family="Arial, sans-serif" font-size="64" font-weight="bold" 
+                fill="white" text-anchor="middle" letter-spacing="12">INGUS</text>
+          <text x="200" y="215" font-family="Arial, sans-serif" font-size="32" font-weight="600" 
+                fill="#ffd700" text-anchor="middle" letter-spacing="14">DESIGN</text>
+          
+          <g opacity="0.85">
+            <text x="200" y="310" font-family="Arial, sans-serif" font-size="13" fill="white" text-anchor="middle" letter-spacing="4" font-weight="500">CRAFT · CREATE · BUILD</text>
+          </g>
+        </svg>
+        <h1>INGUS DESIGN</h1>
+        <p>CAD Contractor Specializing in Laser Cutting Preparation & 3D Printing</p>
+        <a href="#contact" class="cta-button">Get Started Today</a>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>OnShape CAD Design</h3>
+                    <p>Expert CAD modeling and design using OnShape platform for precision engineering and manufacturing projects.</p>
+                </div>
+                <div class="service-card">
+                    <h3>DXF Generation</h3>
+                    <p>Professional DXF file creation optimized for laser cutting across metal, wood, and acrylic materials.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Technical Drawings</h3>
+                    <p>Detailed technical documentation and engineering drawings for fabrication and manufacturing processes.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Laser Cutting Prep</h3>
+                    <p>Complete preparation services for both CO2 and fiber laser cutting operations with optimized file setup.</p>
+                </div>
+                <div class="service-card">
+                    <h3>3D Printing Services</h3>
+                    <p>Professional 3D printing solutions for prototyping, custom parts, and production components.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About INGUS DESIGN</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>INGUS DESIGN is a specialized CAD contracting service focused on laser cutting preparation and technical design support. With extensive experience in OnShape CAD and deep expertise in fabrication processes, we provide professional design services for businesses in the manufacturing and fabrication industries.</p>
+                    <br>
+                    <p>We work remotely and are available immediately to support your design needs during busy periods or for specific projects. Our understanding of both CO2 and fiber laser capabilities ensures we can handle diverse design requirements with precision and efficiency.</p>
+                </div>
+                <div class="stats">
+                    <div class="stat-box">
+                        <h3>1000+</h3>
+                        <p>Fabrication Projects Completed</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>100%</h3>
+                        <p>Remote Work Capability</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Expert</h3>
+                        <p>OnShape Specialist</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Fast</h3>
+                        <p>Available Immediately</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities Section -->
+    <section class="capabilities">
+        <div class="container">
+            <h2>Technical Capabilities</h2>
+            <div class="capabilities-list">
+                <div class="capability-item">
+                    <h4>OnShape CAD</h4>
+                    <p>Advanced modeling and design in cloud-based OnShape platform</p>
+                </div>
+                <div class="capability-item">
+                    <h4>Material Expertise</h4>
+                    <p>Metal, wood, and acrylic laser cutting preparation</p>
+                </div>
+                <div class="capability-item">
+                    <h4>CO2 Laser</h4>
+                    <p>File optimization for CO2 laser cutting systems</p>
+                </div>
+                <div class="capability-item">
+                    <h4>Fiber Laser</h4>
+                    <p>Design support for fiber laser applications</p>
+                </div>
+                <div class="capability-item">
+                    <h4>DXF Files</h4>
+                    <p>Professional DXF generation for CNC operations</p>
+                </div>
+                <div class="capability-item">
+                    <h4>Documentation</h4>
+                    <p>Complete technical drawings and specifications</p>
+                </div>
+                <div class="capability-item">
+                    <h4>3D Printing</h4>
+                    <p>Additive manufacturing for prototypes and production parts</p>
+                </div>
+                <div class="capability-item">
+                    <h4>Real-Time Collaboration</h4>
+                    <p>Online collaboration tools for seamless remote project work</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2>Pricing</h2>
+            <p class="pricing-subtitle">Transparent, professional rates for quality CAD design and engineering services</p>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Standard Rate</h3>
+                    <div class="price">$85<span>/hour</span></div>
+                    <ul class="pricing-features">
+                        <li>OnShape CAD design</li>
+                        <li>DXF file generation</li>
+                        <li>Technical documentation</li>
+                        <li>Laser cutting preparation</li>
+                        <li>Standard turnaround times</li>
+                        <li>Email & phone support</li>
+                    </ul>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">MOST POPULAR</div>
+                    <h3>Retainer Rate</h3>
+                    <div class="price">$75<span>/hour</span></div>
+                    <ul class="pricing-features">
+                        <li>All Standard features</li>
+                        <li>Guaranteed 20+ hours/month</li>
+                        <li>Priority scheduling</li>
+                        <li>Dedicated project support</li>
+                        <li>10-15% discount</li>
+                        <li>Consistent availability</li>
+                    </ul>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Rush Service*</h3>
+                    <div class="price">$110<span>/hour</span></div>
+                    <ul class="pricing-features">
+                        <li>Under 48-hour turnaround</li>
+                        <li>Priority queue placement</li>
+                        <li>Weekend availability</li>
+                        <li>Expedited delivery</li>
+                        <li>Fast-track processing</li>
+                        <li>Urgent project support</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 2rem; color: #666; font-style: italic; font-size: 0.95rem;">
+                * Rush service - project size limitations apply. Contact for availability and project assessment.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2>Let's Work Together</h2>
+                <p>Available immediately for contract design support. Whether you need overflow work assistance or specific project expertise, INGUS DESIGN is ready to help.</p>
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p><strong>Remote Work:</strong> Available Worldwide</p>
+                    <p><strong>Response Time:</strong> Within 24 Hours</p>
+                    <p><strong>Availability:</strong> Immediate Start</p>
+                    <p style="margin-top: 2rem; font-size: 1rem; opacity: 0.9;">
+                        Email: [your-email@example.com]<br>
+                        Phone: [your-phone-number]
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 INGUS DESIGN. All rights reserved.</p>
+    </footer>
+</body>
+</html>
